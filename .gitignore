@@ -1,0 +1,18 @@
+# Local credentials and private configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+*.key
+
+# Local runtimes and generated test output
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+coverage/
+playwright-report/
+test-results/

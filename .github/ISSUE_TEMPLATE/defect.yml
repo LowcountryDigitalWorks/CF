@@ -1,0 +1,45 @@
+name: Reproducible defect
+description: Report a public-safe defect with a synthetic reproduction.
+title: "[Defect] "
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Do not attach controlled source, customer data, internal documents, credentials, private logs, or screenshots. Use a synthetic reproduction and disclose only authorized information.
+  - type: input
+    id: area
+    attributes:
+      label: Product area and public version
+      placeholder: Workbench, Mini-SDR, shared utility, or documentation
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Synthetic reproduction steps
+      description: Include only data and steps that are safe to publish.
+    validations:
+      required: true
+  - type: textarea
+    id: expected-actual
+    attributes:
+      label: Expected and observed behavior
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Tool versions and platform
+    validations:
+      required: true
+  - type: dropdown
+    id: verification
+    attributes:
+      label: Verification status
+      options:
+        - Not run
+        - Pass
+        - Fail
+        - Blocked
+    validations:
+      required: true
