@@ -1,0 +1,49 @@
+name: Synthetic qualification task
+description: Plan or record a reproducible public-safe test.
+title: "[Qualification] "
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Use synthetic inputs or public references approved for redistribution. Do not attach restricted source, customer data, internal logs, credentials, or screenshots.
+  - type: input
+    id: artifact
+    attributes:
+      label: Artifact or commit identity
+      description: Use a public commit or a SHA-256 only when the identity itself is safe to publish.
+      placeholder: commit SHA or approved artifact digest
+    validations:
+      required: true
+  - type: textarea
+    id: scenario
+    attributes:
+      label: Test scenario and expected result
+      description: Describe the behavior without including private records.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Tool versions and platform
+      placeholder: Python 3.x; Ubuntu; browser/version if applicable
+    validations:
+      required: true
+  - type: dropdown
+    id: disposition
+    attributes:
+      label: Disposition
+      options:
+        - Planned
+        - Pass
+        - Fail
+        - Not run
+        - Blocked
+    validations:
+      required: true
+  - type: textarea
+    id: limits
+    attributes:
+      label: Limitations and next step
+      description: Record skipped checks and anything this result does not establish.
+    validations:
+      required: true
