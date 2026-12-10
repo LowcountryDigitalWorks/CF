@@ -1,4 +1,8 @@
-"""Verify an exact SHA-256 manifest without following symlinks."""
+"""Verify an exact SHA-256 manifest without following symlinks.
+
+New manifests use lowercase SHA-256, two spaces, and canonical root-relative
+POSIX paths. Verification is read-only; historical manifests are not rewritten.
+"""
 from __future__ import annotations
 
 import argparse

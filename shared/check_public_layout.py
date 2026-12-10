@@ -1,4 +1,8 @@
-"""Check that the documented public development areas have their entry files."""
+"""Check that the documented public development areas have their entry files.
+
+This structural check does not inspect content or establish publication
+authorization; those require a separate review of every proposed file.
+"""
 from __future__ import annotations
 
 from pathlib import Path
@@ -28,7 +32,7 @@ def main() -> int:
     if missing:
         print("Missing public coordination files:", ", ".join(missing), file=sys.stderr)
         return 1
-    print(f"PASS: all {len(REQUIRED)} public coordination files are present")
+    print(f"PASS: all {len(REQUIRED)} public coordination files are present (structural check only; publication authorization is separate)")
     return 0
 
 if __name__ == "__main__":

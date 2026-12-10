@@ -25,6 +25,16 @@ class ManifestTests(unittest.TestCase):
             write_manifest(root, {"docs/guide.md": b"synthetic guide\n", "sample.json": b"{}\n"})
             self.assertEqual(verify_manifest(root), 2)
 
+    def test_spaces_and_unicode_in_canonical_relative_path(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            relative = "reports/fictional customer/Ångström report.txt"
+            write_manifest(root, {relative: b"synthetic report\n"})
+            manifest = (root / "SHA256SUMS.txt").read_text(encoding="utf-8")
+            self.assertIn("  " + relative + "\n", manifest)
+            self.assertNotIn(chr(92), manifest)
+            self.assertEqual(verify_manifest(root), 1)
+
     def test_modified_content_fails(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -57,6 +67,15 @@ class ManifestTests(unittest.TestCase):
                 with self.subTest(path=unsafe), self.assertRaisesRegex(ManifestError, "unsafe"):
                     verify_manifest(root)
 
+    def test_noncanonical_posix_spellings_fail(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            manifest = root / "SHA256SUMS.txt"
+            for unsafe in ("./file.txt", "folder/../file.txt", "folder//file.txt", "folder/./file.txt"):
+                manifest.write_text("0" * 64 + "  " + unsafe + "\n", encoding="utf-8")
+                with self.subTest(path=unsafe), self.assertRaisesRegex(ManifestError, "unsafe"):
+                    verify_manifest(root)
+
     def test_manifest_path_cannot_escape_root(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             parent = Path(temporary)
@@ -75,7 +94,10 @@ class ManifestTests(unittest.TestCase):
             root.mkdir()
             external.mkdir()
             (external / "SHA256SUMS.txt").write_text("", encoding="utf-8")
-            (root / "linked").symlink_to(external, target_is_directory=True)
+            try:
+                (root / "linked").symlink_to(external, target_is_directory=True)
+            except (NotImplementedError, OSError) as exc:
+                self.skipTest(f"directory symlink creation is unavailable: {exc}")
             with self.assertRaisesRegex(ManifestError, "symlinks"):
                 verify_manifest(root, "linked/SHA256SUMS.txt")
 
@@ -83,7 +105,10 @@ class ManifestTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             write_manifest(root, {"sample.txt": b"synthetic"})
-            (root / "linked.txt").symlink_to(root / "sample.txt")
+            try:
+                (root / "linked.txt").symlink_to(root / "sample.txt")
+            except (NotImplementedError, OSError) as exc:
+                self.skipTest(f"file symlink creation is unavailable: {exc}")
             with self.assertRaisesRegex(ManifestError, "symlinks"):
                 verify_manifest(root)
 

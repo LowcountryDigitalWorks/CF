@@ -13,6 +13,16 @@
 3. Open a PR with a concise purpose, reproducible commands, results, and limits. The PR template records the public-content review.
 4. Review the exact diff and generated output before merge. Tests, CI, checksums, and a public repository do not grant publication rights or production approval.
 
+The public-layout check confirms only that expected coordination files exist. It does not inspect file contents or establish that any material is authorized for publication; review publication authorization separately for every changed file.
+
+## Repository administration
+
+Main-branch protection is a separate repository-administration control. Repository administrators must configure and maintain the required reviews and status checks in GitHub settings. This workflow does not change, verify, or substitute for that protection.
+
+## Manifest path convention
+
+For new checksum manifests, use lowercase SHA-256 digests, two ASCII spaces, and canonical paths relative to the manifest root using POSIX `/` separators. Do not rewrite historical manifests as part of adopting this convention; preserve and verify their original bytes.
+
 ## Evidence and handoff
 
 Record source commit, artifact hash when safe, tool/version, inputs, platform, outcome, skips, and limits. Mark unavailable checks `Not run` or `Blocked`. Keep full historical archives out of the repository; link only to authorized artifacts and avoid recursively embedding prior releases.
